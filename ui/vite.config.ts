@@ -8,6 +8,11 @@ export default defineConfig(({ mode }) => ({
   server: {
     host: "::",
     port: 8080,
+    // The API runs separately in development (service/server.py)
+    proxy: {
+      "/process_image": "http://localhost:8000",
+      "/get_diagnosis_gemini": "http://localhost:8000",
+    },
   },
   plugins: [
     react(),

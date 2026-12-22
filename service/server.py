@@ -31,10 +31,10 @@ app.add_middleware(
 os.environ["TF_CPP_MIN_LOG_LEVEL"] = "0"
 
 # Configure Gemini API
-GEMINI_API_KEY = "API_KEY"
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
 genai.configure(api_key=GEMINI_API_KEY)
 
-model = genai.GenerativeModel('gemini-1.5-flash')
+model = genai.GenerativeModel(os.getenv("GEMINI_MODEL", "gemini-3.8-flash"))
 
 # Load TensorFlow model once at startup
 tf_model = tf.keras.models.load_model('utils/model.h5')

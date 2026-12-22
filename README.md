@@ -31,7 +31,7 @@ npm install
 npm run dev                     # http://localhost:8080
 ```
 
-For the descriptions, set your Gemini key where `GEMINI_API_KEY` is defined in `service/server.py`. Do not commit it.
+For the descriptions, set `GEMINI_API_KEY` in the environment before starting the service. In development the web interface passes its requests on to port 8000.
 
 ## Related
 
